@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talmid SPA | Massoterapia &amp; Drenagem Linfática — Juliana Alves</title>
+  <meta name="description" content="Descanso e renovo para que você viva menos sobrecarregada. Massagens e Drenagem Linfática na Vila da Penha, Rio de Janeiro, com a Massoterapeuta Juliana Alves." />
+
+  <!-- Google Fonts: Cormorant Garamond (Títulos) & Plus Jakarta Sans (Textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Configuração de Cores e Fontes Customizadas no Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            spa: {
+              bg: '#F7F4EF',        // Bege areia suave
+              cream: '#EFECE6',     // Creme quente
+              card: '#FAF8F5',      // Off-white suave
+              sage: '#6B7F6E',      // Verde sálvia
+              olive: '#4A5D4E',     // Verde oliva profundo
+              gold: '#C5A880',      // Dourado fosco / terracota suave
+              goldDark: '#A68960',  // Dourado acentuado
+              ink: '#2D2A26',       // Marrom café escuro / grafite quente
+              muted: '#666058'      // Texto secundário suave
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 40px -10px rgba(45, 42, 38, 0.06)',
+            'card': '0 4px 24px -4px rgba(74, 93, 78, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Ajustes finos de tipografia e transições suaves */
+    body {
+      background-color: #F7F4EF;
+      color: #2D2A26;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-serif-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Padrão orgânico sutil de fundo */
+    .organic-blob {
+      border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%;
+    }
+
+    /* Toast notification animation */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-spa-sage/20 selection:text-spa-olive">
+
+  <!-- HEADER / NAVEGAÇÃO -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-spa-bg/90 backdrop-blur-md border-b border-spa-gold/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo Tipográfico -->
+        <a href="#inicio" class="group flex flex-col">
+          <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-wide text-spa-olive group-hover:text-spa-sage transition-colors">
+            Talmid <span class="italic font-normal text-spa-goldDark">SPA</span>
+          </span>
+          <span class="text-[11px] uppercase tracking-[0.22em] text-spa-muted -mt-1">
+            por Juliana Alves
+          </span>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-spa-ink/85">
+          <a href="#inicio" class="hover:text-spa-olive transition-colors py-2">Início</a>
+          <a href="#tratamentos" class="hover:text-spa-olive transition-colors py-2">Tratamentos</a>
+          <a href="#sobre" class="hover:text-spa-olive transition-colors py-2">Sobre</a>
+          <a href="#indicacoes" class="hover:text-spa-olive transition-colors py-2 flex items-center gap-1">
+            <span>Indicações</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-spa-gold"></span>
+          </a>
+          <a href="#localizacao" class="hover:text-spa-olive transition-colors py-2">Localização &amp; Horários</a>
+        </nav>
+
+        <!-- Botão CTA Desktop -->
+        <div class="hidden md:flex items-center">
+          <a href="https://api.whatsapp.com/send/?phone=5521970395839&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-spa-olive text-spa-bg text-sm font-medium hover:bg-spa-sage transition-all duration-300 shadow-sm hover:shadow">
+            <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+            <span>Agendar Sessão</span>
+          </a>
+        </div>
+
+        <!-- Botão Menu Mobile -->
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl text-spa-olive hover:bg-spa-cream transition-colors">
+          <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+          <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-spa-bg border-b border-spa-gold/20 px-4 pt-2 pb-6 space-y-2 shadow-soft">
+      <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-spa-ink hover:bg-spa-cream">Início</a>
+      <a href="#tratamentos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-spa-ink hover:bg-spa-cream">Tratamentos</a>
+      <a href="#sobre" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-spa-ink hover:bg-spa-cream">Sobre Juliana Alves</a>
+      <a href="#indicacoes" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-spa-ink hover:bg-spa-cream">Indicações do SPA</a>
+      <a href="#localizacao" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-spa-ink hover:bg-spa-cream">Localização &amp; Horários</a>
+      <div class="pt-3 px-2">
+        <a href="https://api.whatsapp.com/send/?phone=5521970395839&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="mobile-link w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-spa-olive text-spa-bg font-medium shadow-sm">
+          <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+          <span>Agendar Sessão</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       1. HERO SECTION (DESTAQUE PRINCIPAL)
+       ===================================================================== -->
+  <section id="inicio" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+    <!-- Elementos decorativos orgânicos suaves -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 bg-spa-sage/10 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none absolute top-1/2 -left-32 w-80 h-80 bg-spa-gold/15 rounded-full blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Coluna de Texto -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-spa-cream border border-spa-gold/30 text-spa-olive text-xs sm:text-sm font-medium tracking-wide">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-spa-goldDark"></i>
+            <span>Vila da Penha • Rio de Janeiro</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-spa-ink leading-[1.12] tracking-tight">
+            Descanso e renovo para que você viva <span class="italic text-spa-olive font-normal">menos sobrecarregada</span>.
+          </h1>
+
+          <p class="text-base sm:text-lg text-spa-muted leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light">
+            Um refúgio pensado para desacelerar o ritmo, aliviar as tensões do corpo e silenciar a mente. Atendimento humanizado e especializado em massagens e drenagem linfática com a Massoterapeuta <strong class="font-medium text-spa-ink">Juliana Alves</strong>.
+          </p>
+
+          <!-- Botões de Ação -->
+          <div class="pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="https://api.whatsapp.com/send/?phone=5521970395839&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-spa-olive text-spa-bg font-medium hover:bg-spa-sage transition-all duration-300 shadow-card hover:-translate-y-0.5">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Agendar via WhatsApp</span>
+            </a>
+
+            <a href="#tratamentos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-transparent border border-spa-olive/30 text-spa-olive font-medium hover:bg-spa-cream transition-all duration-300">
+              <span>Conhecer Tratamentos</span>
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Destaques sutis de confiança -->
+          <div class="pt-6 grid grid-cols-3 gap-4 border-t border-spa-gold/20 max-w-lg mx-auto lg:mx-0 text-left">
+            <div>
+              <p class="font-serif text-2xl font-semibold text-spa-olive">100%</p>
+              <p class="text-xs text-spa-muted">Atendimento individual e acolhedor</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-semibold text-spa-olive">Terapêutico</p>
+              <p class="text-xs text-spa-muted">Foco em alívio físico e mental</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-semibold text-spa-olive">Ambiente</p>
+              <p class="text-xs text-spa-muted">Climatizado e aromático</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Visual / Composição Botânica & Imagem -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-md lg:max-w-none">
+            <!-- Moldura decorativa dourada -->
+            <div class="absolute -inset-3 rounded-[2.5rem] border border-spa-gold/40 rotate-2 pointer-events-none"></div>
+            
+            <div class="relative rounded-[2.2rem] overflow-hidden bg-spa-cream shadow-soft aspect-[4/5]">
+              <img 
+                src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80" 
+                alt="Ambiente tranquilo de massoterapia e relaxamento no Talmid SPA"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/EFECE6/4A5D4E?text=Talmid+SPA+%7C+Descanso+%26+Renovo';"
+                class="w-full h-full object-cover object-center"
+              />
+              <!-- Overlay suave na base -->
+              <div class="absolute inset-0 bg-gradient-to-t from-spa-ink/50 via-transparent to-transparent"></div>
+              
+              <!-- Card flutuante sobre a imagem -->
+              <div class="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-spa-bg/95 backdrop-blur-md border border-spa-gold/25 shadow-sm">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-spa-sage/15 flex items-center justify-center text-spa-olive shrink-0">
+                    <i data-lucide="leaf" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <p class="font-serif text-lg font-semibold text-spa-ink leading-tight">Seu momento de pausa</p>
+                    <p class="text-xs text-spa-muted">Toque terapêutico que devolve a leveza ao seu dia.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. SEÇÃO DE TRATAMENTOS / SERVIÇOS
+       ===================================================================== -->
+  <section id="tratamentos" class="py-20 lg:py-28 bg-spa-cream/60 border-y border-spa-gold/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Cabeçalho da Seção -->
+      <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+        <span class="text-xs uppercase tracking-[0.25em] text-spa-goldDark font-semibold">Cuidado Especializado</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-spa-ink">
+          Tratamentos para restaurar seu equilíbrio
+        </h2>
+        <p class="text-spa-muted text-sm sm:text-base font-light leading-relaxed">
+          Cada sessão é conduzida respeitando as necessidades do seu corpo, unindo técnicas manuais precisas e uma atmosfera sensorial de profunda calma.
+        </p>
+      </div>
+
+      <!-- Grid de Cards de Tratamentos -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        
+        <!-- Card 1: Massagem Relaxante -->
+        <div class="group bg-spa-card rounded-3xl p-7 sm:p-8 border border-spa-gold/20 shadow-card hover:border-spa-sage/40 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-spa-sage/15 text-spa-olive flex items-center justify-center group-hover:bg-spa-olive group-hover:text-spa-bg transition-colors duration-300">
+                <i data-lucide="wind" class="w-6 h-6"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-spa-cream text-spa-muted text-xs font-medium">
+                Alívio do Estresse
+              </span>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-spa-ink mb-3">
+              Massagem Relaxante
+            </h3>
+            <p class="text-spa-muted text-sm sm:text-base leading-relaxed font-light mb-6">
+              Manobras suaves, rítmicas e envolventes que acalmam o sistema nervoso, reduzem a sobrecarga mental e dissolvem as tensões acumuladas da rotina agitada.
+            </p>
+
+            <ul class="space-y-2 text-xs sm:text-sm text-spa-ink/80 mb-8">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-spa-sage shrink-0"></i>
+                <span>Redução imediata da ansiedade e cansaço mental</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-spa-sage shrink-0"></i>
+                <span>Melhora na qualidade do sono e bem-estar geral</span>
+              </li>
+            </ul>
+          </div>
+
+          <a 
+            href="https://api.whatsapp.com/send/?phone=5521970395839&text&type=phone_number&app_absent=0"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3.5 px-5 rounded-2xl border border-spa-olive/30 text-spa-olive font-medium text-sm hover:bg-spa-olive hover:text-spa-bg transition-all duration-300 flex items-center justify-center gap-2"
+          >
+            <span>Agendar este tratamento</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Card 2: Drenagem Linfática -->
+        <div class="group bg-spa-card rounded-3xl p-7 sm:p-8 border border-spa-gold/20 shadow-card hover:border-spa-sage/40 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-spa-sage/15 text-spa-olive flex items-center justify-center group-hover:bg-spa-olive group-hover:text-spa-bg transition-colors duration-300">
+                <i data-lucide="droplets" class="w-6 h-6"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-spa-cream text-spa-muted text-xs font-medium">
+                Leveza &amp; Detox
+              </span>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-spa-ink mb-3">
+              Drenagem Linfática
+            </h3>
+            <p class="text-spa-muted text-sm sm:text-base leading-relaxed font-light mb-6">
+              Técnica delicada e precisa que estimula o sistema linfático a eliminar o excesso de líquidos e toxinas, devolvendo a sensação de leveza ao corpo.
+            </p>
+
+            <ul class="space-y-2 text-xs sm:text-sm text-spa-ink/80 mb-8">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-spa-sage shrink-0"></i>
+                <span>Diminuição visível de inchaço e retenção hídrica</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-spa-sage shrink-0"></i>
+                <span>Ativação da circulação e revitalização corporal</span>
+              </li>
+            </ul>
+          </div>
+
+          <a 
+            href="https://api.whatsapp.com/send/?phone=5521970395839&text&type=phone_number&app_absent=0"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3.5 px-5 rounded-2xl border border-spa-olive/30 text-spa-olive font-medium text-sm hover:bg-spa-olive hover:text-spa-bg transition-all duration-300 flex items-center justify-center gap-2"
+          >
+            <span>Agendar este tratamento</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Card 3: Massagem Terapêutica / Liberação -->
+        <div class="group bg-spa-card rounded-3xl p-7 sm:p-8 border border-spa-gold/20 shadow-card hover:border-spa-sage/40 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-spa-sage/15 text-spa-olive flex items-center justify-center group-hover:bg-spa-olive group-hover:text-spa-bg transition-colors duration-300">
+                <i data-lucide="hand-heart" class="w-6 h-6"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-spa-cream text-spa-muted text-xs font-medium">
+                Alívio de Dores
+              </span>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-spa-ink mb-3">
+              Massagem Terapêutica
+            </h3>
+            <p class="text-spa-muted text-sm sm:text-base leading-relaxed font-light mb-6">
+              Focada em pontos específicos de tensão, nós musculares e sobrecarga postural (pescoço, ombros e lombar), promovendo desbloqueio e mobilidade.
+            </p>
+
+            <ul class="space-y-2 text-xs sm:text-sm text-spa-ink/80 mb-8">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-spa-sage shrink-0"></i>
+                <span>Alívio profundo de contraturas e dores musculares</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-spa-sage shrink-0"></i>
+                <span>Ideal para quem passa muitas horas trabalhando ou em pé</span>
+              </li>
+            </ul>
+          </div>
+
+          <a 
+            href="https://api.whatsapp.com/send/?phone=5521970395839&text&type=phone_number&app_absent=0"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3.5 px-5 rounded-2xl border border-spa-olive/30 text-spa-olive font-medium text-sm hover:bg-spa-olive hover:text-spa-bg transition-all duration-300 flex items-center justify-center gap-2"
+          >
+            <span>Agendar este tratamento</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Card 4: Protocolo Descanso & Renovo -->
+        <div class="group bg-spa-olive text-spa-bg rounded-3xl p-7 sm:p-8 border border-spa-olive shadow-card relative overflow-hidden flex flex-col justify-between">
+          <!-- Detalhe decorativo sutil -->
+          <div class="pointer-events-none absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-spa-sage/30 blur-2xl"></div>
+
+          <div class="relative z-10">
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-spa-bg/15 text-spa-gold flex items-center justify-center">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-spa-gold/20 text-spa-gold text-xs font-medium border border-spa-gold/30">
+                Experiência Completa
+              </span>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-spa-bg mb-3">
+              Protocolo Descanso &amp; Renovo
+            </h3>
+            <p class="text-spa-bg/85 text-sm sm:text-base leading-relaxed font-light mb-6">
+              Nossa assinatura exclusiva de autocuidado: combina técnicas relaxantes, drenantes e aromaterapia para renovar corpo, mente e emoções em uma única sessão.
+            </p>
+
+            <ul class="space-y-2 text-xs sm:text-sm text-spa-bg/90 mb-8">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-spa-gold shrink-0"></i>
+                <span>Combinação personalizada conforme sua necessidade do dia</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-spa-gold shrink-0"></i>
+                <span>Imersão sensorial com óleos essenciais selecionados</span>
+              </li>
+            </ul>
+          </div>
+
+          <a 
+            href="https://api.whatsapp.com/send/?phone=5521970395839&text&type=phone_number&app_absent=0"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="relative z-10 w-full py-3.5 px-5 rounded-2xl bg-spa-gold text-spa-ink font-semibold text-sm hover:bg-spa-bg transition-all duration-300 flex items-center justify-center gap-2 shadow-sm"
+          >
+            <span>Agendar este protocolo</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. SOBRE JULIANA ALVES & O TALMID SPA
+       ===================================================================== -->
+  <section id="sobre" class="py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Imagem / Composição -->
+        <div class="lg:col-span-5">
+          <div class="relative max-w-md mx-auto">
+            <div class="absolute -inset-3 rounded-[2.2rem] bg-spa-sage/10 -rotate-2 pointer-events-none"></div>
+            <div class="relative rounded-[2rem] overflow-hidden aspect-[4/5] bg-spa-cream shadow-soft">
+              <img 
+                src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=900&q=80" 
+                alt="Detalhes de autocuidado, óleos essenciais e serenidade no Talmid SPA"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/EFECE6/4A5D4E?text=Juliana+Alves+%7C+Talmid+SPA';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Conteúdo Sobre -->
+        <div class="lg:col-span-7 space-y-6">
+          <span class="text-xs uppercase tracking-[0.25em] text-spa-goldDark font-semibold">Quem Cuida de Você</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-spa-ink leading-tight">
+            Juliana Alves • Massoterapia com propósito e acolhimento
+          </h2>
+
+          <p class="text-spa-muted text-sm sm:text-base leading-relaxed font-light">
+            O <strong class="font-medium text-spa-ink">Talmid SPA</strong> nasceu com a missão de oferecer mais do que uma massagem: proporcionar um respiro real em meio às demandas do dia a dia. Com escuta atenta, sensibilidade e técnica, a Massoterapeuta <strong class="font-medium text-spa-ink">Juliana Alves</strong> conduz cada atendimento para que você saia mais leve, descansada e renovada.
+          </p>
+
+          <p class="text-spa-muted text-sm sm:text-base leading-relaxed font-light">
+            Acreditamos que cuidar do corpo não é luxo — é uma necessidade essencial para viver com mais saúde, presença e menos sobrecarga.
+          </p>
+
+          <!-- Cartão Instagram -->
+          <div class="p-5 rounded-2xl bg-spa-cream border border-spa-gold/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-full bg-spa-olive text-spa-bg flex items-center justify-center shrink-0">
+                <i data-lucide="instagram" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-spa-muted font-medium">Acompanhe no Instagram</p>
+                <p class="font-serif text-xl font-semibold text-spa-ink">@julianaalvesmassoterapia</p>
+              </div>
+            </div>
+
+            <a 
+              href="https://www.instagram.com/julianaalvesmassoterapia" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-spa-bg border border-spa-olive/25 text-spa-olive text-sm font-medium hover:bg-spa-olive hover:text-spa-bg transition-all duration-300 shrink-0"
+            >
+              <span>Visitar Perfil</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. PRODUTOS & INDICAÇÕES DO SPA (LISTA OFICIAL MERCADO LIVRE)
+       ===================================================================== -->
+  <section id="indicacoes" class="py-20 lg:py-24 bg-spa-cream/80 border-y border-spa-gold/20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-[2rem] bg-spa-card border border-spa-gold/30 p-7 sm:p-10 lg:p-12 shadow-card relative overflow-hidden">
+        <!-- Detalhe decorativo -->
+        <div class="pointer-events-none absolute -top-16 -right-16 w-64 h-64 rounded-full bg-spa-gold/10 blur-2xl"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-spa-gold/15 text-spa-goldDark text-xs font-semibold tracking-wide">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>Curadoria da Juliana Alves</span>
+            </div>
+
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-spa-ink">
+              Produtos &amp; Indicações do SPA
+            </h2>
+
+            <p class="text-spa-muted text-sm sm:text-base leading-relaxed font-light">
+              Itens de autocuidado, relaxamento e acessórios selecionados que a Juliana utiliza e indica para prolongar a sensação de descanso e bem-estar no seu dia a dia em casa.
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-3 py-1 rounded-full bg-spa-cream text-spa-ink/80 text-xs">Autocuidado diário</span>
+              <span class="px-3 py-1 rounded-full bg-spa-cream text-spa-ink/80 text-xs">Relaxamento &amp; conforto</span>
+              <span class="px-3 py-1 rounded-full bg-spa-cream text-spa-ink/80 text-xs">Lista oficial Mercado Livre</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col items-stretch lg:items-end justify-center">
+            <a 
+              href="https://www.mercadolivre.com.br/social/julianackcalves/lists/1e0fb1d0-6b44-4871-acc7-844f7aed75f1?matt_tool=16528615&forceInApp=true" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center px-6 py-4 rounded-2xl bg-spa-olive text-spa-bg font-medium text-sm sm:text-base hover:bg-spa-sage transition-all duration-300 shadow-sm hover:shadow-md text-center"
+            >Ver Indicações</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. SEÇÃO DE AGENDAMENTO DIRETO VIA WHATSAPP
+       ===================================================================== -->
+  <section id="agendamento" class="py-20 lg:py-28 bg-spa-olive text-spa-bg relative overflow-hidden">
+    <!-- Decoração de fundo -->
+    <div class="pointer-events-none absolute top-0 right-0 w-96 h-96 bg-spa-sage/25 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 left-0 w-80 h-80 bg-spa-gold/10 rounded-full blur-3xl"></div>
+
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-spa-bg/10 border border-spa-gold/30 text-spa-gold text-xs uppercase tracking-[0.22em] font-semibold">
+        <i data-lucide="calendar-heart" class="w-3.5 h-3.5"></i>
+        <span>Atendimento com Hora Marcada</span>
+      </div>
+
+      <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-spa-bg leading-tight">
+        Pronta para viver seu momento de descanso e renovo?
+      </h2>
+
+      <p class="text-spa-bg/85 text-base sm:text-lg font-light max-w-xl mx-auto leading-relaxed">
+        Clique no botão abaixo para conversar diretamente com a Massoterapeuta Juliana Alves no WhatsApp, tirar suas dúvidas e reservar o melhor horário para você.
+      </p>
+
+      <div class="pt-4">
+        <a 
+          href="https://api.whatsapp.com/send/?phone=5521970395839&text&type=phone_number&app_absent=0"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-3 px-9 py-4 rounded-full bg-spa-gold text-spa-ink font-semibold text-base sm:text-lg hover:bg-spa-bg transition-all duration-300 shadow-lg hover:-translate-y-0.5 w-full sm:w-auto"
+        >
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          <span>Falar e Agendar no WhatsApp</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. LOCALIZAÇÃO, ENDEREÇO & HORÁRIOS DE FUNCIONAMENTO
+       ===================================================================== -->
+  <section id="localizacao" class="py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+        <span class="text-xs uppercase tracking-[0.25em] text-spa-goldDark font-semibold">Onde Estamos</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-spa-ink">
+          Localização &amp; Horários
+        </h2>
+        <p class="text-spa-muted text-sm sm:text-base font-light">
+          Fácil acesso na Vila da Penha, preparado para receber você com tranquilidade.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Card de Endereço -->
+        <div class="lg:col-span-5 bg-spa-card rounded-3xl p-7 sm:p-9 border border-spa-gold/25 shadow-card flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2.5 text-spa-olive">
+                <i data-lucide="map-pin" class="w-5 h-5 text-spa-goldDark"></i>
+                <h3 class="font-serif text-2xl font-semibold text-spa-ink">Endereço</h3>
+              </div>
+              
+              <!-- Badge Dinâmico Aberto/Fechado -->
+              <span id="status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-spa-cream text-spa-muted">
+                <span id="status-dot" class="w-2 h-2 rounded-full bg-spa-sage"></span>
+                <span id="status-text">Verificando horário...</span>
+              </span>
+            </div>
+
+            <p id="spa-address" class="text-spa-ink/90 text-base leading-relaxed">
+              Av. Meriti, 968 - Vila da Penha, Rio de Janeiro - RJ, 21211-006
+            </p>
+          </div>
+
+          <div class="pt-2">
+            <button 
+              type="button" 
+              onclick="copiarEndereco()"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-spa-cream border border-spa-gold/30 text-spa-ink text-xs sm:text-sm font-medium hover:bg-spa-olive hover:text-spa-bg transition-colors"
+            >
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>Copiar Endereço</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card de Horários de Funcionamento -->
+        <div class="lg:col-span-7 bg-spa-card rounded-3xl p-7 sm:p-9 border border-spa-gold/25 shadow-card space-y-5">
+          <div class="flex items-center gap-2.5 text-spa-olive">
+            <i data-lucide="clock" class="w-5 h-5 text-spa-goldDark"></i>
+            <h3 class="font-serif text-2xl font-semibold text-spa-ink">Horário de Funcionamento</h3>
+          </div>
+
+          <ul class="space-y-2.5 text-sm" id="hours-list">
+            <li data-day="1" class="flex justify-between items-center py-2 px-3.5 rounded-xl transition-colors">
+              <span class="text-spa-ink/85">Segunda-feira</span>
+              <span class="font-medium text-spa-olive">08:30 – 19:30</span>
+            </li>
+            <li data-day="2" class="flex justify-between items-center py-2 px-3.5 rounded-xl transition-colors">
+              <span class="text-spa-ink/85">Terça-feira</span>
+              <span class="font-medium text-spa-olive">08:30 – 19:30</span>
+            </li>
+            <li data-day="3" class="flex justify-between items-center py-2 px-3.5 rounded-xl transition-colors">
+              <span class="text-spa-ink/85">Quarta-feira</span>
+              <span class="font-medium text-spa-olive">08:30 – 19:30</span>
+            </li>
+            <li data-day="4" class="flex justify-between items-center py-2 px-3.5 rounded-xl transition-colors">
+              <span class="text-spa-ink/85">Quinta-feira</span>
+              <span class="font-medium text-spa-olive">08:30 – 19:30</span>
+            </li>
+            <li data-day="5" class="flex justify-between items-center py-2 px-3.5 rounded-xl transition-colors">
+              <span class="text-spa-ink/85">Sexta-feira</span>
+              <span class="font-medium text-spa-olive">08:30 – 19:30</span>
+            </li>
+            <li data-day="6" class="flex justify-between items-center py-2 px-3.5 rounded-xl transition-colors">
+              <span class="text-spa-ink/85">Sábado</span>
+              <span class="font-medium text-spa-olive">09:00 – 15:00</span>
+            </li>
+            <li data-day="0" class="flex justify-between items-center py-2 px-3.5 rounded-xl transition-colors">
+              <span class="text-spa-muted">Domingo</span>
+              <span class="font-medium text-spa-muted">Fechado</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. FOOTER (RODAPÉ)
+       ===================================================================== -->
+  <footer class="bg-spa-cream border-t border-spa-gold/25 pt-14 pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-spa-gold/20">
+        
+        <!-- Marca & Slogan -->
+        <div class="md:col-span-5 space-y-3">
+          <div>
+            <span class="font-serif text-3xl font-semibold text-spa-olive">
+              Talmid <span class="italic font-normal text-spa-goldDark">SPA</span>
+            </span>
+            <p class="text-xs uppercase tracking-[0.2em] text-spa-muted mt-0.5">
+              Massoterapeuta Juliana Alves
+            </p>
+          </div>
+          <p class="text-sm text-spa-muted font-light max-w-sm leading-relaxed">
+            Descanso e renovo para que você viva menos sobrecarregada. Massagens e drenagem linfática na Vila da Penha.
+          </p>
+        </div>
+
+        <!-- Links Rápidos -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-serif text-lg font-semibold text-spa-ink">Navegação</h4>
+          <ul class="space-y-2 text-sm text-spa-muted">
+            <li><a href="#inicio" class="hover:text-spa-olive transition-colors">Início</a></li>
+            <li><a href="#tratamentos" class="hover:text-spa-olive transition-colors">Tratamentos</a></li>
+            <li><a href="#sobre" class="hover:text-spa-olive transition-colors">Sobre Juliana Alves</a></li>
+            <li><a href="#indicacoes" class="hover:text-spa-olive transition-colors">Indicações do SPA</a></li>
+            <li><a href="https://api.whatsapp.com/send/?phone=5521970395839&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="hover:text-spa-olive transition-colors">Agendar Sessão</a></li>
+          </ul>
+        </div>
+
+        <!-- Canais & Curadoria -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="font-serif text-lg font-semibold text-spa-ink">Conecte-se</h4>
+          <ul class="space-y-2.5 text-sm text-spa-muted">
+            <li>
+              <a href="https://www.instagram.com/julianaalvesmassoterapia" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-spa-olive transition-colors">
+                <i data-lucide="instagram" class="w-4 h-4 text-spa-goldDark"></i>
+                <span>@julianaalvesmassoterapia</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.mercadolivre.com.br/social/julianackcalves/lists/1e0fb1d0-6b44-4871-acc7-844f7aed75f1?matt_tool=16528615&forceInApp=true" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-spa-olive transition-colors">
+                <i data-lucide="shopping-bag" class="w-4 h-4 text-spa-goldDark"></i>
+                <span>Lista de Indicações (Mercado Livre)</span>
+              </a>
+            </li>
+            <li class="flex items-start gap-2 pt-1">
+              <i data-lucide="map-pin" class="w-4 h-4 text-spa-goldDark shrink-0 mt-1"></i>
+              <span class="text-xs leading-relaxed">Av. Meriti, 968 - Vila da Penha, Rio de Janeiro - RJ, 21211-006</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-spa-muted">
+        <p>© <span id="current-year"></span> Talmid SPA — Juliana Alves. Todos os direitos reservados.</p>
+        <p class="text-[11px] opacity-75">Atendimento com hora marcada • Vila da Penha, RJ</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       BOTÃO FLUTUANTE WHATSAPP & NOTIFICAÇÃO TOAST
+       ===================================================================== -->
+  <a
+    href="https://api.whatsapp.com/send/?phone=5521970395839&text&type=phone_number&app_absent=0"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar no WhatsApp com Talmid SPA"
+    class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-spa-olive text-spa-bg shadow-lg hover:bg-spa-sage transition-all duration-300 hover:-translate-y-0.5 border border-spa-gold/30"
+  >
+    <i data-lucide="message-circle" class="w-5 h-5 text-spa-gold"></i>
+    <span class="text-sm font-medium hidden sm:inline">Agendar no WhatsApp</span>
+  </a>
+
+  <!-- Container de Notificação Toast (Substitui alert()) -->
+  <div id="toast-container" class="fixed bottom-20 right-5 left-5 sm:left-auto sm:w-80 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: INTERATIVIDADE, HORÁRIOS & CLIPBOARD
+       ===================================================================== -->
+  <script>
+    // Inicializa os ícones Lucide
+    lucide.createIcons();
+
+    // Ano atual no rodapé
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Controle do Menu Mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      }
+    });
+
+    // Fecha menu mobile ao clicar em qualquer link
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Função de notificação elegante (Toast)
+    function mostrarToast(mensagem, tipo = 'sucesso') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast-enter pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-spa-ink text-spa-bg text-sm shadow-lg border border-spa-gold/30';
+      
+      const iconName = tipo === 'sucesso' ? 'check-circle' : 'info';
+      toast.innerHTML = `
+        <i data-lucide="${iconName}" class="w-4 h-4 text-spa-gold shrink-0"></i>
+        <span>${mensagem}</span>
+      `;
+      
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    // Copiar endereço usando execCommand (compatível com iframes)
+    function copiarEndereco() {
+      const endereco = 'Av. Meriti, 968 - Vila da Penha, Rio de Janeiro - RJ, 21211-006';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = endereco;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      
+      try {
+        document.execCommand('copy');
+        mostrarToast('Endereço copiado para a área de transferência!');
+      } catch (err) {
+        mostrarToast('Não foi possível copiar automaticamente.', 'info');
+      }
+      
+      document.body.removeChild(tempInput);
+    }
+
+    // Verificação em tempo real do horário de funcionamento (Fuso de Brasília/Rio)
+    function atualizarStatusFuncionamento() {
+      try {
+        const agora = new Date();
+        // Ajusta para o horário de São Paulo / Rio de Janeiro
+        const opcoes = { timeZone: 'America/Sao_Paulo', hour12: false };
+        const dataSp = new Date(agora.toLocaleString('en-US', opcoes));
+        
+        const diaSemana = dataSp.getDay(); // 0 = Domingo, 1 = Segunda ... 6 = Sábado
+        const hora = dataSp.getHours();
+        const minuto = dataSp.getMinutes();
+        const minutosAtuais = hora * 60 + minuto;
+
+        // Destaca o dia atual na lista de horários
+        document.querySelectorAll('#hours-list li').forEach(li => {
+          if (parseInt(li.dataset.day, 10) === diaSemana) {
+            li.classList.add('bg-spa-cream', 'font-semibold');
+          }
+        });
+
+        let aberto = false;
+        // Segunda (1) a Sexta (5): 08:30 (510 min) até 19:30 (1170 min)
+        if (diaSemana >= 1 && diaSemana <= 5) {
+          if (minutosAtuais >= 510 && minutosAtuais < 1170) {
+            aberto = true;
+          }
+        } 
+        // Sábado (6): 09:00 (540 min) até 15:00 (900 min)
+        else if (diaSemana === 6) {
+          if (minutosAtuais >= 540 && minutosAtuais < 900) {
+            aberto = true;
+          }
+        }
+
+        const badge = document.getElementById('status-badge');
+        const dot = document.getElementById('status-dot');
+        const text = document.getElementById('status-text');
+
+        if (aberto) {
+          badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-spa-sage/20 text-spa-olive';
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-600 animate-pulse';
+          text.textContent = 'Aberto agora';
+        } else {
+          badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-spa-cream text-spa-muted';
+          dot.className = 'w-2 h-2 rounded-full bg-spa-goldDark';
+          text.textContent = 'Fechado no momento • Agende online';
+        }
+      } catch (e) {
+        // Fallback silencioso
+      }
+    }
+
+    atualizarStatusFuncionamento();
+  </script>
+</body>
+</html>
